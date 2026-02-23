@@ -70,19 +70,22 @@ import { FormsModule } from '@angular/forms';
                         }
                     </div>
                 } @else {
-                    <div class="flex flex-col items-center justify-center py-20 bg-white rounded-xl border-2 border-dashed border-slate-200 shadow-sm">
+                    <div class="flex flex-col items-center justify-center py-20 bg-white rounded border-1 border border-slate-200">
                         <div class="bg-slate-100 p-4 rounded-full mb-4">
-                            <svg xmlns="http://www.w3.org" class="h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org" class="h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="box-open" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-14L4 7m8 4v10M4 7v10l8 4" />
                             </svg>
                         </div>
                         <h3 class="text-xl font-bold text-slate-700">No products found</h3>
-                        <p class="text-slate-500 mt-2 text-center max-w-xs">
-                            We couldn't find any items matching your current filters or search query.
-                        </p>
-                        <button (click)="resetFilters()" class="mt-6 text-emerald-500  font-semibold hover:text-emerald-700  transition-colors">
-                            Clear all filters
-                        </button>
+                        @if (this.searchQuery || this.selectedCategory) {
+                            <p class="text-slate-500 mt-2 text-center max-w-xs">
+                                We couldn't find any items matching your current filters or search query.
+                            </p>
+                        
+                            <button (click)="resetFilters()" class="mt-6 text-emerald-500  font-semibold hover:text-emerald-700  transition-colors">
+                                Clear all filters
+                            </button>
+                        }
                     </div>
                 }
             }
